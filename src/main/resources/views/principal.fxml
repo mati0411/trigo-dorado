@@ -6,6 +6,7 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.trigodorado.controller.PrincipalController"
             prefWidth="1100"
             prefHeight="700"
             stylesheets="@../css/estilos.css"

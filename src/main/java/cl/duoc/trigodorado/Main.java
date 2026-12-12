@@ -1,22 +1,28 @@
 package cl.duoc.trigodorado;
 
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 public class Main extends Application {
 
     @Override
-    public void start(Stage stage) {
-        Label mensaje = new Label("Trigo Dorado - JavaFX funcionando");
+    public void start(Stage stage) throws Exception {
 
-        StackPane root = new StackPane(mensaje);
-        Scene scene = new Scene(root, 600, 400);
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/views/principal.fxml")
+        );
 
-        stage.setTitle("Trigo Dorado");
+        Parent root = loader.load();
+        Scene scene = new Scene(root);
+
+        stage.setTitle("Trigo Dorado - Sistema de gestion de pedidos");
         stage.setScene(scene);
+        stage.setMinWidth(900);
+        stage.setMinHeight(600);
+        stage.centerOnScreen();
         stage.show();
     }
 
