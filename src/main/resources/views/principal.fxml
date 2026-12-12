@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            prefWidth="1100"
+            prefHeight="700"
+            stylesheets="@../css/estilos.css"
+            styleClass="ventana-principal">
+
+    <top>
+        <VBox spacing="5" styleClass="encabezado">
+            <padding>
+                <Insets top="20" right="25" bottom="20" left="25"/>
+            </padding>
+
+            <Label text="TRIGO DORADO"
+                   styleClass="titulo"/>
+
+            <Label text="Sistema de gestión de pedidos"
+                   styleClass="subtitulo"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="20">
+
+            <padding>
+                <Insets top="25" right="25" bottom="25" left="25"/>
+            </padding>
+
+            <HBox spacing="20">
+
+                <VBox spacing="8"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="tarjeta">
+
+                    <padding>
+                        <Insets top="15" right="20" bottom="15" left="20"/>
+                    </padding>
+
+                    <Label text="Total de pedidos"/>
+
+                    <Label fx:id="lblTotalPedidos"
+                           text="0"
+                           styleClass="indicador"/>
+                </VBox>
+
+                <VBox spacing="8"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="tarjeta">
+
+                    <padding>
+                        <Insets top="15" right="20" bottom="15" left="20"/>
+                    </padding>
+
+                    <Label text="Monto total de pedidos"/>
+
+                    <Label fx:id="lblMontoTotal"
+                           text="\$0"
+                           styleClass="indicador"/>
+                </VBox>
+
+            </HBox>
+
+            <Label text="Administración de pedidos"
+                   styleClass="titulo-seccion"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+
+                <Label text="Buscar:"/>
+
+                <TextField fx:id="txtBuscar"
+                           promptText="Ingrese ID, RUT o nombre del cliente"
+                           HBox.hgrow="ALWAYS"/>
+
+                <Button fx:id="btnLimpiar"
+                        text="Limpiar"/>
+
+            </HBox>
+
+            <TableView fx:id="tablaPedidos"
+                       VBox.vgrow="ALWAYS">
+
+                <columns>
+
+                    <TableColumn fx:id="colId"
+                                 text="ID Pedido"
+                                 prefWidth="150"/>
+
+                    <TableColumn fx:id="colTipo"
+                                 text="Tipo de pedido"
+                                 prefWidth="190"/>
+
+                    <TableColumn fx:id="colCliente"
+                                 text="Cliente"
+                                 prefWidth="260"/>
+
+                    <TableColumn fx:id="colEstado"
+                                 text="Estado"
+                                 prefWidth="220"/>
+
+                    <TableColumn fx:id="colPrecio"
+                                 text="Precio total"
+                                 prefWidth="200"/>
+
+                </columns>
+
+                <placeholder>
+                    <Label text="No hay pedidos registrados"/>
+                </placeholder>
+
+            </TableView>
+
+            <HBox spacing="15" alignment="CENTER">
+
+                <Button fx:id="btnNuevo"
+                        text="Nuevo pedido"
+                        prefWidth="200"
+                        prefHeight="40"
+                        styleClass="boton-nuevo"/>
+
+                <Button fx:id="btnEditar"
+                        text="Editar pedido"
+                        prefWidth="200"
+                        prefHeight="40"
+                        styleClass="boton-editar"/>
+
+                <Button fx:id="btnEliminar"
+                        text="Eliminar pedido"
+                        prefWidth="200"
+                        prefHeight="40"
+                        styleClass="boton-eliminar"/>
+
+                <Button fx:id="btnAvanzarEstado"
+                        text="Avanzar estado"
+                        prefWidth="200"
+                        prefHeight="40"
+                        styleClass="boton-estado"/>
+
+            </HBox>
+
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER" styleClass="pie-pagina">
+
+            <padding>
+                <Insets top="12" right="15" bottom="12" left="15"/>
+            </padding>
+
+            <Label text="Trigo Dorado | Sistema de gestión de pedidos"/>
+
+        </HBox>
+    </bottom>
+
+</BorderPane>
