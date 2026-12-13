@@ -7,8 +7,18 @@ import javafx.stage.Stage;
 import java.text.NumberFormat;
 import java.util.Locale;
 import java.time.LocalDate;
+import cl.duoc.trigodorado.temporal.PedidoTemporal;
+import java.util.Map;
+import java.util.LinkedHashMap;
 
 public class FormularioController {
+
+    private PedidoTemporal pedidoGuardado;
+    private static int contadorPedidos = 4;
+    private PedidoTemporal pedidoEnEdicion;
+
+    private final Map<String, PedidoTemporal> clientesExistentes
+            = new LinkedHashMap<>();
 
     @FXML
     private Label lblTitulo, lblPrecioTotal;
@@ -80,6 +90,7 @@ public class FormularioController {
         cmbTipoPedido.setOnAction(event -> {
             cambiarTipoPedido();
             actualizarPrecio();
+            generarIdentificador();
         });
 
         chkNuevoCliente.selectedProperty().addListener(
@@ -385,19 +396,73 @@ public class FormularioController {
                 break;
         }
 
+        String nombreCliente;
+        String rutCliente;
+        String telefonoCliente;
+
+        if (chkNuevoCliente.isSelected()) {
+
+            nombreCliente = txtNombre.getText().trim();
+            rutCliente = txtRut.getText().trim();
+            telefonoCliente = txtTelefono.getText().trim();
+
+        } else {
+
+            PedidoTemporal clienteSeleccionado
+                    = clientesExistentes.get(cmbCliente.getValue());
+
+            if (clienteSeleccionado == null) {
+                mostrarError("Debe seleccionar un cliente existente.");
+                return;
+            }
+
+            nombreCliente = clienteSeleccionado.getCliente();
+            rutCliente = clienteSeleccionado.getRut();
+            telefonoCliente = clienteSeleccionado.getTelefono();
+        }
+
+        generarIdentificador();
         actualizarPrecio();
 
-        Alert alerta = new Alert(Alert.AlertType.INFORMATION);
-
-        alerta.setTitle("Trigo Dorado");
-        alerta.setHeaderText("Validación correcta");
-        alerta.setContentText(
-                "Los datos ingresados son válidos.\n"
-                + "Precio total: " + lblPrecioTotal.getText()
-                + "\nEl almacenamiento se habilitará al integrar la base de datos."
+        pedidoGuardado = new PedidoTemporal(
+                txtId.getText(),
+                cmbTipoPedido.getValue(),
+                nombreCliente,
+                rutCliente,
+                pedidoEnEdicion == null ? "Recibido" : pedidoEnEdicion.getEstado(),
+                calcularPrecio()
         );
 
-        alerta.showAndWait();
+        pedidoGuardado.setFechaEntrega(dpFechaEntrega.getValue());
+        pedidoGuardado.setHorario(cmbHorario.getValue());
+        pedidoGuardado.setModalidad(cmbModalidad.getValue());
+        pedidoGuardado.setTelefono(telefonoCliente);
+
+        switch (cmbTipoPedido.getValue()) {
+
+            case "Torta":
+                pedidoGuardado.setPorciones(obtenerNumero(txtPorciones));
+                pedidoGuardado.setPisos(obtenerNumero(txtPisos));
+                pedidoGuardado.setDecoracion(txtDecoracion.getText());
+                break;
+
+            case "Pan por mayor":
+                pedidoGuardado.setKilos(obtenerNumero(txtKilos));
+                pedidoGuardado.setVariedadPan(cmbVariedadPan.getValue());
+                break;
+
+            case "Cóctel":
+                pedidoGuardado.setUnidades(obtenerNumero(txtUnidades));
+                pedidoGuardado.setTipoCoctel(cmbTipoCoctel.getValue());
+                pedidoGuardado.setSabor(txtSabor.getText());
+                break;
+        }
+
+        if (pedidoEnEdicion == null) {
+            contadorPedidos++;
+        }
+
+        cerrarFormulario();
     }
 
     private void mostrarError(String mensaje) {
@@ -417,5 +482,111 @@ public class FormularioController {
                 .getScene().getWindow();
 
         ventana.close();
+    }
+
+    public PedidoTemporal getPedidoGuardado() {
+        return pedidoGuardado;
+    }
+
+    private void generarIdentificador() {
+
+        if (pedidoEnEdicion != null) {
+            return;
+        }
+
+        String tipo = cmbTipoPedido.getValue();
+
+        if (tipo == null) {
+            return;
+        }
+
+        String prefijo;
+
+        switch (tipo) {
+            case "Torta":
+                prefijo = "TDT";
+                break;
+
+            case "Pan por mayor":
+                prefijo = "TDP";
+                break;
+
+            case "Cóctel":
+                prefijo = "TDC";
+                break;
+
+            default:
+                return;
+        }
+
+        txtId.setText(
+                prefijo + String.format("%05d", contadorPedidos)
+        );
+    }
+
+    public void cargarPedido(PedidoTemporal pedido) {
+
+        pedidoEnEdicion = pedido;
+
+        lblTitulo.setText("EDITAR PEDIDO");
+        btnGuardar.setText("Guardar cambios");
+
+        txtId.setText(pedido.getIdentificador());
+
+        cmbTipoPedido.setValue(pedido.getTipo());
+        cmbTipoPedido.setDisable(true);
+
+        dpFechaEntrega.setValue(pedido.getFechaEntrega());
+        cmbHorario.setValue(pedido.getHorario());
+        cmbModalidad.setValue(pedido.getModalidad());
+
+        chkNuevoCliente.setSelected(true);
+
+        txtRut.setText(pedido.getRut());
+        txtNombre.setText(pedido.getCliente());
+        txtTelefono.setText(pedido.getTelefono());
+
+        cambiarTipoPedido();
+
+        switch (pedido.getTipo()) {
+
+            case "Torta":
+                txtPorciones.setText(String.valueOf(pedido.getPorciones()));
+                txtPisos.setText(String.valueOf(pedido.getPisos()));
+                txtDecoracion.setText(pedido.getDecoracion());
+                break;
+
+            case "Pan por mayor":
+                txtKilos.setText(String.valueOf(pedido.getKilos()));
+                cmbVariedadPan.setValue(pedido.getVariedadPan());
+                break;
+
+            case "Cóctel":
+                txtUnidades.setText(String.valueOf(pedido.getUnidades()));
+                cmbTipoCoctel.setValue(pedido.getTipoCoctel());
+                txtSabor.setText(pedido.getSabor());
+                break;
+        }
+
+        actualizarPrecio();
+    }
+
+    public void cargarClientesExistentes(
+            Iterable<PedidoTemporal> pedidos) {
+
+        clientesExistentes.clear();
+        cmbCliente.getItems().clear();
+
+        for (PedidoTemporal pedido : pedidos) {
+
+            String opcion = pedido.getCliente()
+                    + " - " + pedido.getRut();
+
+            clientesExistentes.put(opcion, pedido);
+        }
+
+        cmbCliente.getItems().addAll(
+                clientesExistentes.keySet()
+        );
     }
 }
