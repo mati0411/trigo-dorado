@@ -10,7 +10,13 @@ public class Cliente {
     }
 
     public Cliente(int idCliente, String rut, String nombreRazonSocial, String telefono) {
+
         this.idCliente = idCliente;
+        this.rut = rut;
+        this.nombreRazonSocial = nombreRazonSocial;
+        this.telefono = telefono;
+    }
+    public Cliente(String rut, String nombreRazonSocial, String telefono) {
         this.rut = rut;
         this.nombreRazonSocial = nombreRazonSocial;
         this.telefono = telefono;
