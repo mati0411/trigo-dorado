@@ -1,0 +1,78 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev20c class="oracle.dbtools.crest.model.design.storage.oracle.v20c.TableProxyOraclev20c" name="PEDIDOS" directorySegmentName="seg_0" id="71CDFFA7-50EE-F814-59D1-CB4FD6E2C022">
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<schemaObject>FDAEDBAB-6D7A-B44D-9547-1B30B485F305</schemaObject>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<segment>DC468640-8E06-3CCF-DEF2-E88F9CFD7CD1</segment>
+<tableSpace>499B71DA-C3D3-F76E-7D36-762D69DFCC32</tableSpace>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<inMemory>NO</inMemory>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="ID_CLIENTE" id="02CA03B7-ED05-4820-70ED-0C43AB9EA361">
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="MODALIDAD" id="1C21512B-BA35-9E6A-A15D-A4513A1FDB5F">
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="PRECIO_TOTAL" id="9A214B90-0C04-E9DA-9F3F-A80261A3962D">
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="ESTADO" id="A8B4858B-1649-C210-871A-C998661AB318">
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<defaultValue>&apos;RECIBIDO&apos;</defaultValue>
+</ColumnProxy>
+<ColumnProxy name="CODIGO_PEDIDO" id="C3C018AD-E38D-3978-CFDF-A5E2DF78BB2F">
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="TIPO_PEDIDO" id="CB2A92C0-FB03-BEC6-B90F-69BE902E5A9D">
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="HORARIO_ENTREGA" id="CD13F33D-C98F-958F-7703-ADAF235A014A">
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="FECHA_ENTREGA" id="F863EF94-4B9D-7E9F-B1B6-1D461917A180">
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<foreignKeys>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="FK_PEDIDOS_CLIENTE" id="FEB292AF-9B23-B846-C67E-828B40703711">
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:52 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+</ForeignKey>
+</foreignKeys>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="PEDIDOS_PK" id="94D6389A-EE8A-9A7F-52EE-A7B5887F079C">
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:50 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<schemaObject>FDAEDBAB-6D7A-B44D-9547-1B30B485F305</schemaObject>
+<segment>24EC430D-8774-CC9F-7290-A9BEEEEDC22C</segment>
+<tableSpace>499B71DA-C3D3-F76E-7D36-762D69DFCC32</tableSpace>
+<indexSegment>24EC430D-8774-CC9F-7290-A9BEEEEDC22C</indexSegment>
+<indexSort>SORTED</indexSort>
+<usingIndex>BY INDEX NAME</usingIndex>
+</PrimaryKey>
+</primaryKeys>
+</TableProxyOraclev20c>

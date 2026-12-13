@@ -1,0 +1,114 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="542EB0EA-2FDD-7B79-FBCB-A3B273434ACD" schemaObject="FDAEDBAB-6D7A-B44D-9547-1B30B485F305" name="PEDIDOS_COCTEL">
+<sourceConnName>Trigo_Dorado</sourceConnName>
+<sourceObjSchema>TRIGO_DORADO</sourceObjSchema>
+<sourceObjName>PEDIDOS_COCTEL</sourceObjName>
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="CODIGO_PEDIDO" id="069CB821-B416-96FE-B47E-1F179DD5FBC3">
+<sourceConnName>Trigo_Dorado</sourceConnName>
+<sourceObjSchema>PEDIDOS_COCTEL</sourceObjSchema>
+<sourceObjName>CODIGO_PEDIDO</sourceObjName>
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20 BYTE</dataTypeSize>
+<ownDataTypeParameters>20 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="85A78B06-6752-594D-B3E9-261FD95A6280" referredColumn="C3C018AD-E38D-3978-CFDF-A5E2DF78BB2F"/>
+</associations>
+</Column>
+<Column name="UNIDADES" id="97C4B8E7-504F-848C-72B3-84D12304EB9E">
+<sourceConnName>Trigo_Dorado</sourceConnName>
+<sourceObjSchema>PEDIDOS_COCTEL</sourceObjSchema>
+<sourceObjName>UNIDADES</sourceObjName>
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<constraintName>SYS_C009012</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>5</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<ownDataTypeParameters>,5,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>24</beginValue>
+<endValue>500</endValue>
+</rangeDef>
+</listOfRanges>
+</Column>
+<Column name="TIPO_COCTEL" id="F5B49637-2F29-AB35-4A8C-C40550BFE651">
+<sourceConnName>Trigo_Dorado</sourceConnName>
+<sourceObjSchema>PEDIDOS_COCTEL</sourceObjSchema>
+<sourceObjName>TIPO_COCTEL</sourceObjName>
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<constraintName>SYS_C009013</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30 BYTE</dataTypeSize>
+<listOfValues>
+<valueDef value="&apos;DULCE&apos;" description=""/>
+<valueDef value="&apos;MIXTO&apos;" description=""/>
+<valueDef value="&apos;SALADO&apos;" description=""/>
+</listOfValues>
+<ownDataTypeParameters>30 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="PERSONALIZACION" id="A110CA42-D972-0EF2-82C2-129FF56E9D9C">
+<sourceConnName>Trigo_Dorado</sourceConnName>
+<sourceObjSchema>PEDIDOS_COCTEL</sourceObjSchema>
+<sourceObjName>PERSONALIZACION</sourceObjName>
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>250 BYTE</dataTypeSize>
+<ownDataTypeParameters>250 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="2EF0F0B5-7D02-340A-CBC3-D2534254E64D" schemaObject="FDAEDBAB-6D7A-B44D-9547-1B30B485F305" name="PEDIDOS_COCTEL_PK">
+<sourceConnName>Trigo_Dorado</sourceConnName>
+<sourceObjSchema>TRIGO_DORADO</sourceObjSchema>
+<sourceObjName>SYS_C009014</sourceObjName>
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:48 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="069CB821-B416-96FE-B47E-1F179DD5FBC3"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="59E2B0A4-8D74-D98A-D667-B225467CA6EC" name="FK_COCTEL_PEDIDO">
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:52 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="069CB821-B416-96FE-B47E-1F179DD5FBC3"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

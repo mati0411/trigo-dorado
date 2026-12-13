@@ -1,0 +1,6 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<StorageDesignOraclev20c class="oracle.dbtools.crest.model.design.storage.oracle.v20c.StorageDesignOraclev20c" name="Oracle Database 21c" id="9E4D3C29-C4A4-DFC0-CFA4-5BED5FCF7CD1" siteID="01F6E6D1-21D0-CFBD-ABDD-3988D1813575" siteName="Oracle Database 21c" siteType="17">
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:09:30 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+</StorageDesignOraclev20c>

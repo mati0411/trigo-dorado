@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.trigodorado.controller.FormularioController"
+            prefWidth="850"
+            prefHeight="750"
+            stylesheets="@../css/estilos.css">
+
+    <top>
+        <VBox spacing="5" styleClass="encabezado">
+            <padding>
+                <Insets top="20" right="25" bottom="20" left="25"/>
+            </padding>
+
+            <Label fx:id="lblTitulo"
+                   text="REGISTRAR PEDIDO"
+                   styleClass="titulo"/>
+
+            <Label text="Complete los datos del pedido"
+                   styleClass="subtitulo"/>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true">
+            <content>
+                <VBox spacing="18">
+
+                    <padding>
+                        <Insets top="20" right="25" bottom="20" left="25"/>
+                    </padding>
+
+                    <!-- Datos generales del pedido -->
+
+                    <Label text="Datos del pedido"
+                           styleClass="titulo-seccion"/>
+
+                    <GridPane hgap="15" vgap="12">
+
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="25"/>
+                            <ColumnConstraints percentWidth="75"/>
+                        </columnConstraints>
+
+                        <Label text="ID del pedido:"
+                               GridPane.rowIndex="0"/>
+
+                        <TextField fx:id="txtId"
+                                   promptText="Generado al registrar"
+                                   editable="false"
+                                   GridPane.columnIndex="1"
+                                   GridPane.rowIndex="0"/>
+
+                        <Label text="Tipo de pedido:"
+                               GridPane.rowIndex="1"/>
+
+                        <ComboBox fx:id="cmbTipoPedido"
+                                  promptText="Seleccione un tipo"
+                                  maxWidth="Infinity"
+                                  GridPane.columnIndex="1"
+                                  GridPane.rowIndex="1"/>
+
+                        <Label text="Fecha de entrega:"
+                               GridPane.rowIndex="2"/>
+
+                        <DatePicker fx:id="dpFechaEntrega"
+                                    maxWidth="Infinity"
+                                    GridPane.columnIndex="1"
+                                    GridPane.rowIndex="2"/>
+
+                        <Label text="Horario de entrega:"
+                               GridPane.rowIndex="3"/>
+
+                        <ComboBox fx:id="cmbHorario"
+                                  promptText="Seleccione un horario"
+                                  maxWidth="Infinity"
+                                  GridPane.columnIndex="1"
+                                  GridPane.rowIndex="3"/>
+
+                        <Label text="Modalidad de entrega:"
+                               GridPane.rowIndex="4"/>
+
+                        <ComboBox fx:id="cmbModalidad"
+                                  promptText="Retiro o despacho"
+                                  maxWidth="Infinity"
+                                  GridPane.columnIndex="1"
+                                  GridPane.rowIndex="4"/>
+
+                    </GridPane>
+
+                    <Separator/>
+
+                    <!-- Datos del cliente -->
+
+                    <Label text="Datos del cliente"
+                           styleClass="titulo-seccion"/>
+
+                    <ComboBox fx:id="cmbCliente"
+                              promptText="Seleccione un cliente existente"
+                              maxWidth="Infinity"/>
+
+                    <CheckBox fx:id="chkNuevoCliente"
+                              text="Registrar un nuevo cliente"/>
+
+                    <VBox fx:id="panelNuevoCliente"
+                          spacing="10"
+                          disable="true">
+
+                        <Label text="RUT del cliente"/>
+
+                        <TextField fx:id="txtRut"
+                                   promptText="Ingrese el RUT"/>
+
+                        <Label text="Nombre o razón social"/>
+
+                        <TextField fx:id="txtNombre"
+                                   promptText="Ingrese el nombre"/>
+
+                        <Label text="Teléfono"/>
+
+                        <TextField fx:id="txtTelefono"
+                                   promptText="Ingrese 9 dígitos"/>
+
+                    </VBox>
+
+                    <Separator/>
+
+                    <!-- Datos específicos de cada pedido -->
+
+                    <Label text="Detalles del pedido"
+                           styleClass="titulo-seccion"/>
+
+                    <TitledPane fx:id="panelTorta"
+                                text="Torta"
+                                expanded="true"
+                                disable="true">
+
+                        <VBox spacing="10">
+
+                            <padding>
+                                <Insets top="12" right="15" bottom="12" left="15"/>
+                            </padding>
+
+                            <Label text="Cantidad de porciones"/>
+
+                            <TextField fx:id="txtPorciones"
+                                       promptText="Entre 8 y 60 porciones"/>
+
+                            <Label text="Cantidad de pisos"/>
+
+                            <TextField fx:id="txtPisos"
+                                       promptText="Entre 1 y 4 pisos"/>
+
+                            <Label text="Decoración"/>
+
+                            <TextArea fx:id="txtDecoracion"
+                                      promptText="Describa la decoración solicitada"
+                                      prefRowCount="2"
+                                      wrapText="true"/>
+
+                        </VBox>
+
+                    </TitledPane>
+
+                    <TitledPane fx:id="panelPan"
+                                text="Pan por mayor"
+                                expanded="false"
+                                disable="true">
+
+                        <VBox spacing="10">
+
+                            <padding>
+                                <Insets top="12" right="15" bottom="12" left="15"/>
+                            </padding>
+
+                            <Label text="Cantidad de kilos"/>
+
+                            <TextField fx:id="txtKilos"
+                                       promptText="Entre 5 y 200 kilos"/>
+
+                            <Label text="Variedad de pan"/>
+
+                            <ComboBox fx:id="cmbVariedadPan"
+                                      promptText="Seleccione una variedad"
+                                      maxWidth="Infinity"/>
+
+                        </VBox>
+
+                    </TitledPane>
+
+                    <TitledPane fx:id="panelCoctel"
+                                text="Cóctel"
+                                expanded="false"
+                                disable="true">
+
+                        <VBox spacing="10">
+
+                            <padding>
+                                <Insets top="12" right="15" bottom="12" left="15"/>
+                            </padding>
+
+                            <Label text="Cantidad de unidades"/>
+
+                            <TextField fx:id="txtUnidades"
+                                       promptText="Entre 24 y 500 unidades"/>
+
+                            <Label text="Tipo de cóctel"/>
+
+                            <ComboBox fx:id="cmbTipoCoctel"
+                                      promptText="Dulce, salado o mixto"
+                                      maxWidth="Infinity"/>
+
+                            <Label text="Sabor o personalización"/>
+
+                            <TextArea fx:id="txtSabor"
+                                      promptText="Ingrese los detalles solicitados"
+                                      prefRowCount="2"
+                                      wrapText="true"/>
+
+                        </VBox>
+
+                    </TitledPane>
+
+                    <VBox spacing="5" styleClass="tarjeta">
+
+                        <padding>
+                            <Insets top="15" right="20" bottom="15" left="20"/>
+                        </padding>
+
+                        <Label text="Precio total del pedido"/>
+
+                        <Label fx:id="lblPrecioTotal"
+                               text="\$0"
+                               styleClass="indicador"/>
+
+                    </VBox>
+
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <HBox spacing="15" alignment="CENTER">
+
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+
+            <Button fx:id="btnGuardar"
+                    text="Guardar pedido"
+                    prefWidth="220"
+                    prefHeight="40"
+                    styleClass="boton-nuevo"/>
+
+            <Button fx:id="btnCancelar"
+                    text="Cancelar"
+                    prefWidth="220"
+                    prefHeight="40"
+                    styleClass="boton-editar"/>
+
+        </HBox>
+    </bottom>
+
+</BorderPane>

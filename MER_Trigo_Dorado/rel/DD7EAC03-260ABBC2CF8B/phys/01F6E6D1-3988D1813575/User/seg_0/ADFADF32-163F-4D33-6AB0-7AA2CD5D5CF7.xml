@@ -1,0 +1,9 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<UserOraclev10g class="oracle.dbtools.crest.model.design.storage.oracle.v10g.UserOraclev10g" name="TRIGO_DORADO" directorySegmentName="seg_0" id="ADFADF32-163F-4D33-6AB0-7AA2CD5D5CF7">
+<sourceConnName>Trigo_Dorado</sourceConnName>
+<sourceObjName>TRIGO_DORADO</sourceObjName>
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:40 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<schemaObject>FDAEDBAB-6D7A-B44D-9547-1B30B485F305</schemaObject>
+</UserOraclev10g>

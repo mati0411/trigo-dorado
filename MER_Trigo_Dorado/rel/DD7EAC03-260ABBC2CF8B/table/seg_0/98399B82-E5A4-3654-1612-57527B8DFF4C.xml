@@ -1,0 +1,99 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="98399B82-E5A4-3654-1612-57527B8DFF4C" schemaObject="FDAEDBAB-6D7A-B44D-9547-1B30B485F305" name="PEDIDOS_PAN">
+<sourceConnName>Trigo_Dorado</sourceConnName>
+<sourceObjSchema>TRIGO_DORADO</sourceObjSchema>
+<sourceObjName>PEDIDOS_PAN</sourceObjName>
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="CODIGO_PEDIDO" id="B6AC30CC-8C01-8F9B-F893-EA19FD2D1CC6">
+<sourceConnName>Trigo_Dorado</sourceConnName>
+<sourceObjSchema>PEDIDOS_PAN</sourceObjSchema>
+<sourceObjName>CODIGO_PEDIDO</sourceObjName>
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20 BYTE</dataTypeSize>
+<ownDataTypeParameters>20 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="5B587182-8ACD-C6D2-53C1-FD58D19AE67B" referredColumn="C3C018AD-E38D-3978-CFDF-A5E2DF78BB2F"/>
+</associations>
+</Column>
+<Column name="KILOS" id="CF19483B-3F26-6CF9-7BF8-83579766720A">
+<sourceConnName>Trigo_Dorado</sourceConnName>
+<sourceObjSchema>PEDIDOS_PAN</sourceObjSchema>
+<sourceObjName>KILOS</sourceObjName>
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<constraintName>SYS_C009006</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>6</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<ownDataTypeParameters>,6,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>5</beginValue>
+<endValue>200</endValue>
+</rangeDef>
+</listOfRanges>
+</Column>
+<Column name="VARIEDAD" id="A6B913F6-4682-A11A-5C3B-E4174B218333">
+<sourceConnName>Trigo_Dorado</sourceConnName>
+<sourceObjSchema>PEDIDOS_PAN</sourceObjSchema>
+<sourceObjName>VARIEDAD</sourceObjName>
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<constraintName>SYS_C009007</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30 BYTE</dataTypeSize>
+<listOfValues>
+<valueDef value="&apos;HALLULLA&apos;" description=""/>
+<valueDef value="&apos;INTEGRAL&apos;" description=""/>
+<valueDef value="&apos;MARRAQUETA&apos;" description=""/>
+</listOfValues>
+<ownDataTypeParameters>30 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="4909E529-7E2D-1E7A-53D2-0BB933696979" schemaObject="FDAEDBAB-6D7A-B44D-9547-1B30B485F305" name="PEDIDOS_PAN_PK">
+<sourceConnName>Trigo_Dorado</sourceConnName>
+<sourceObjSchema>TRIGO_DORADO</sourceObjSchema>
+<sourceObjName>SYS_C009008</sourceObjName>
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:48 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="B6AC30CC-8C01-8F9B-F893-EA19FD2D1CC6"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="76CDCDF8-DAE3-F061-81C0-7E4E29D9D724" name="FK_PAN_PEDIDO">
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:52 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="B6AC30CC-8C01-8F9B-F893-EA19FD2D1CC6"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>
