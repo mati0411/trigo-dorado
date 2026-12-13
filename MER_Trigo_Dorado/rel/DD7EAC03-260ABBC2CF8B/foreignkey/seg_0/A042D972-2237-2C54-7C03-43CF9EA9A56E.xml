@@ -1,0 +1,19 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="A042D972-2237-2C54-7C03-43CF9EA9A56E" containerWithKeyObject="71CDFFA7-50EE-F814-59D1-CB4FD6E2C022" localFKIndex="FEB292AF-9B23-B846-C67E-828B40703711" name="FK_PEDIDOS_CLIENTE">
+<sourceConnName>Trigo_Dorado</sourceConnName>
+<sourceObjSchema>TRIGO_DORADO</sourceObjSchema>
+<sourceObjName>FK_PEDIDOS_CLIENTE</sourceObjName>
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:52 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<referredTableLongName>TRIGO_DORADO.CLIENTES</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>D74208DC-BABA-92C4-E9EA-D6657C684093</referredTableID>
+<keyObject>6FF0ABB1-3305-CDA3-2171-376647829CF8</keyObject>
+<referredKeyID>6FF0ABB1-3305-CDA3-2171-376647829CF8</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>ID_CLIENTE</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

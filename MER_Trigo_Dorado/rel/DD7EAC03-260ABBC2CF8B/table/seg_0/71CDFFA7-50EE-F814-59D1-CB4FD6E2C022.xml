@@ -1,0 +1,179 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="71CDFFA7-50EE-F814-59D1-CB4FD6E2C022" schemaObject="FDAEDBAB-6D7A-B44D-9547-1B30B485F305" name="PEDIDOS">
+<sourceConnName>Trigo_Dorado</sourceConnName>
+<sourceObjSchema>TRIGO_DORADO</sourceObjSchema>
+<sourceObjName>PEDIDOS</sourceObjName>
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="CODIGO_PEDIDO" id="C3C018AD-E38D-3978-CFDF-A5E2DF78BB2F">
+<sourceConnName>Trigo_Dorado</sourceConnName>
+<sourceObjSchema>PEDIDOS</sourceObjSchema>
+<sourceObjName>CODIGO_PEDIDO</sourceObjName>
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20 BYTE</dataTypeSize>
+<ownDataTypeParameters>20 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="ID_CLIENTE" id="02CA03B7-ED05-4820-70ED-0C43AB9EA361">
+<sourceConnName>Trigo_Dorado</sourceConnName>
+<sourceObjSchema>PEDIDOS</sourceObjSchema>
+<sourceObjName>ID_CLIENTE</sourceObjName>
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="A042D972-2237-2C54-7C03-43CF9EA9A56E" referredColumn="3C79EB1B-41F4-16B7-6CD2-6838C3F8FF71"/>
+</associations>
+</Column>
+<Column name="FECHA_ENTREGA" id="F863EF94-4B9D-7E9F-B1B6-1D461917A180">
+<sourceConnName>Trigo_Dorado</sourceConnName>
+<sourceObjSchema>PEDIDOS</sourceObjSchema>
+<sourceObjName>FECHA_ENTREGA</sourceObjName>
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<dataTypeSize>7</dataTypeSize>
+<ownDataTypeParameters>7,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="HORARIO_ENTREGA" id="CD13F33D-C98F-958F-7703-ADAF235A014A">
+<sourceConnName>Trigo_Dorado</sourceConnName>
+<sourceObjSchema>PEDIDOS</sourceObjSchema>
+<sourceObjName>HORARIO_ENTREGA</sourceObjName>
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20 BYTE</dataTypeSize>
+<ownDataTypeParameters>20 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="MODALIDAD" id="1C21512B-BA35-9E6A-A15D-A4513A1FDB5F">
+<sourceConnName>Trigo_Dorado</sourceConnName>
+<sourceObjSchema>PEDIDOS</sourceObjSchema>
+<sourceObjName>MODALIDAD</sourceObjName>
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<constraintName>SYS_C008992</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20 BYTE</dataTypeSize>
+<listOfValues>
+<valueDef value="&apos;DESPACHO&apos;" description=""/>
+<valueDef value="&apos;RETIRO&apos;" description=""/>
+</listOfValues>
+<ownDataTypeParameters>20 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="ESTADO" id="A8B4858B-1649-C210-871A-C998661AB318">
+<sourceConnName>Trigo_Dorado</sourceConnName>
+<sourceObjSchema>PEDIDOS</sourceObjSchema>
+<sourceObjName>ESTADO</sourceObjName>
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<constraintName>SYS_C008993</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20 BYTE</dataTypeSize>
+<listOfValues>
+<valueDef value="&apos;DESPACHADO&apos;" description=""/>
+<valueDef value="&apos;EN_PREPARACION&apos;" description=""/>
+<valueDef value="&apos;LISTO&apos;" description=""/>
+<valueDef value="&apos;RECIBIDO&apos;" description=""/>
+</listOfValues>
+<defaultValue>&apos;RECIBIDO&apos;</defaultValue>
+<ownDataTypeParameters>20 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="TIPO_PEDIDO" id="CB2A92C0-FB03-BEC6-B90F-69BE902E5A9D">
+<sourceConnName>Trigo_Dorado</sourceConnName>
+<sourceObjSchema>PEDIDOS</sourceObjSchema>
+<sourceObjName>TIPO_PEDIDO</sourceObjName>
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<constraintName>SYS_C008994</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20 BYTE</dataTypeSize>
+<listOfValues>
+<valueDef value="&apos;COCTEL&apos;" description=""/>
+<valueDef value="&apos;PAN&apos;" description=""/>
+<valueDef value="&apos;TORTA&apos;" description=""/>
+</listOfValues>
+<ownDataTypeParameters>20 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="PRECIO_TOTAL" id="9A214B90-0C04-E9DA-9F3F-A80261A3962D">
+<sourceConnName>Trigo_Dorado</sourceConnName>
+<sourceObjSchema>PEDIDOS</sourceObjSchema>
+<sourceObjName>PRECIO_TOTAL</sourceObjName>
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<constraintName>SYS_C008995</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<checkConstraint>
+<implementationDef dbType="Generic Constraint" definition="PRECIO_TOTAL &gt;= 0"/>
+<implementationDef dbType="Oracle Database 21c" definition="PRECIO_TOTAL &gt;= 0"/>
+</checkConstraint>
+<ownDataTypeParameters>,10,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="94D6389A-EE8A-9A7F-52EE-A7B5887F079C" schemaObject="FDAEDBAB-6D7A-B44D-9547-1B30B485F305" name="PEDIDOS_PK">
+<sourceConnName>Trigo_Dorado</sourceConnName>
+<sourceObjSchema>TRIGO_DORADO</sourceObjSchema>
+<sourceObjName>SYS_C008996</sourceObjName>
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:45 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C3C018AD-E38D-3978-CFDF-A5E2DF78BB2F"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="FEB292AF-9B23-B846-C67E-828B40703711" name="FK_PEDIDOS_CLIENTE">
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:52 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="02CA03B7-ED05-4820-70ED-0C43AB9EA361"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

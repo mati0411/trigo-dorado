@@ -1,9 +1,16 @@
 package cl.duoc.trigodorado.controller;
 
-import cl.duoc.trigodorado.temporal.PedidoTemporal;
+import com.trigodorado.model.Pedido;
+import com.trigodorado.model.Torta;
+import com.trigodorado.model.PanPorMayor;
+import com.trigodorado.model.Coctel;
+import com.trigodorado.repository.PedidoRepository;
+
 import java.io.IOException;
+import java.sql.SQLException;
 import java.text.NumberFormat;
 import java.util.Locale;
+
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -18,6 +25,9 @@ import javafx.stage.Stage;
 
 public class PrincipalController {
 
+    private final PedidoRepository repository =
+            new PedidoRepository();
+
     @FXML
     private Label lblTotalPedidos, lblMontoTotal;
 
@@ -25,130 +35,158 @@ public class PrincipalController {
     private TextField txtBuscar;
 
     @FXML
-    private TableView<PedidoTemporal> tablaPedidos;
+    private TableView<Pedido> tablaPedidos;
 
     @FXML
-    private TableColumn<PedidoTemporal, String> colId,
+    private TableColumn<Pedido, String> colId,
             colTipo, colCliente, colEstado, colPrecio;
 
     @FXML
     private Button btnLimpiar, btnNuevo, btnEditar,
             btnEliminar, btnAvanzarEstado;
 
-    private final ObservableList<PedidoTemporal> pedidos
-            = FXCollections.observableArrayList();
+    private final ObservableList<Pedido> pedidos =
+            FXCollections.observableArrayList();
 
-    private final NumberFormat formatoMoneda
-            = NumberFormat.getCurrencyInstance(
-                    Locale.forLanguageTag("es-CL"));
+    private final NumberFormat formatoMoneda =
+            NumberFormat.getCurrencyInstance(
+                    Locale.forLanguageTag("es-CL")
+            );
 
     @FXML
     public void initialize() {
 
         configurarTabla();
-        cargarPedidosPrueba();
         configurarBuscador();
-        actualizarIndicadores();
 
         btnLimpiar.setOnAction(event -> txtBuscar.clear());
         btnNuevo.setOnAction(event -> abrirFormulario());
-
-        actualizarBotones();
+        btnEditar.setOnAction(event -> editarPedido());
+        btnEliminar.setOnAction(event -> eliminarPedido());
+        btnAvanzarEstado.setOnAction(event -> avanzarEstado());
 
         tablaPedidos.getSelectionModel()
                 .selectedItemProperty().addListener(
-                        (observable, anterior, seleccionado) -> {
-                            actualizarBotones();
-                        }
+                        (obs, anterior, seleccionado) ->
+                                actualizarBotones()
                 );
 
-        btnAvanzarEstado.setOnAction(event -> avanzarEstado());
-        btnEliminar.setOnAction(event -> eliminarPedido());
-        btnEditar.setOnAction(event -> editarPedido());
+        actualizarBotones();
+        cargarPedidos();
+    }
+
+    private String obtenerTipo(Pedido pedido) {
+
+        if (pedido instanceof Torta) {
+            return "Torta";
+        }
+
+        if (pedido instanceof PanPorMayor) {
+            return "Pan por mayor";
+        }
+
+        if (pedido instanceof Coctel) {
+            return "Cóctel";
+        }
+
+        return "Desconocido";
+    }
+
+    private String mostrarEstado(String estado) {
+
+        return switch (estado) {
+            case "RECIBIDO" -> "Recibido";
+            case "EN_PREPARACION" -> "En preparación";
+            case "LISTO" -> "Listo";
+            case "DESPACHADO" -> "Despachado";
+            default -> estado;
+        };
     }
 
     private void configurarTabla() {
 
-        colId.setCellValueFactory(dato
-                -> new SimpleStringProperty(
-                        dato.getValue().getIdentificador()));
+        colId.setCellValueFactory(dato ->
+                new SimpleStringProperty(
+                        dato.getValue().getCodigoPedido()
+                )
+        );
 
-        colTipo.setCellValueFactory(dato
-                -> new SimpleStringProperty(
-                        dato.getValue().getTipo()));
+        colTipo.setCellValueFactory(dato ->
+                new SimpleStringProperty(
+                        obtenerTipo(dato.getValue())
+                )
+        );
 
-        colCliente.setCellValueFactory(dato
-                -> new SimpleStringProperty(
-                        dato.getValue().getCliente()));
+        colCliente.setCellValueFactory(dato ->
+                new SimpleStringProperty(
+                        dato.getValue().getCliente()
+                                .getNombreRazonSocial()
+                )
+        );
 
-        colEstado.setCellValueFactory(dato
-                -> new SimpleStringProperty(
-                        dato.getValue().getEstado()));
+        colEstado.setCellValueFactory(dato ->
+                new SimpleStringProperty(
+                        mostrarEstado(
+                                dato.getValue().getEstado()
+                        )
+                )
+        );
 
-        colPrecio.setCellValueFactory(dato
-                -> new SimpleStringProperty(
+        colPrecio.setCellValueFactory(dato ->
+                new SimpleStringProperty(
                         formatoMoneda.format(
-                                dato.getValue().getPrecio())));
+                                dato.getValue().getPrecioTotal()
+                        )
+                )
+        );
 
         tablaPedidos.setColumnResizePolicy(
-                TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+                TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN
+        );
     }
 
-    private void cargarPedidosPrueba() {
+    private void cargarPedidos() {
 
-        PedidoTemporal torta = new PedidoTemporal(
-                "TDT00001", "Torta",
-                "Cliente de prueba 1", "11.111.111-1",
-                "Recibido", 36000
-        );
+        try {
 
-        torta.setFechaEntrega(java.time.LocalDate.now().plusDays(2));
-        torta.setHorario("Mañana");
-        torta.setModalidad("Despacho");
-        torta.setTelefono("911111111");
-        torta.setPorciones(20);
-        torta.setPisos(2);
-        torta.setDecoracion("Chocolate y frutillas");
+            pedidos.setAll(repository.listarPedidos());
 
-        PedidoTemporal pan = new PedidoTemporal(
-                "TDP00002", "Pan por mayor",
-                "Cliente de prueba 2", "22.222.222-2",
-                "En preparación", 69000
-        );
+            tablaPedidos.getSelectionModel().clearSelection();
+            tablaPedidos.refresh();
 
-        pan.setFechaEntrega(java.time.LocalDate.now().plusDays(3));
-        pan.setHorario("Tarde");
-        pan.setModalidad("Despacho");
-        pan.setTelefono("922222222");
-        pan.setKilos(25);
-        pan.setVariedadPan("Integral");
+            actualizarIndicadores();
+            actualizarBotones();
 
-        PedidoTemporal coctel = new PedidoTemporal(
-                "TDC00003", "Cóctel",
-                "Cliente de prueba 3", "33.333.333-3",
-                "Listo", 29000
-        );
+        } catch (SQLException e) {
 
-        coctel.setFechaEntrega(java.time.LocalDate.now().plusDays(4));
-        coctel.setHorario("Mañana");
-        coctel.setModalidad("Despacho");
-        coctel.setTelefono("933333333");
-        coctel.setUnidades(50);
-        coctel.setTipoCoctel("Mixto");
-        coctel.setSabor("Variado");
+            pedidos.clear();
+            actualizarIndicadores();
+            actualizarBotones();
 
-        pedidos.addAll(torta, pan, coctel);
+            mostrarError(
+                    "No se pudieron cargar los pedidos de Oracle.",
+                    e
+            );
+        }
+    }
+
+    private String normalizarBusqueda(String texto) {
+
+        return texto.toLowerCase(Locale.ROOT)
+                .replace(".", "")
+                .replace("-", "")
+                .trim();
     }
 
     private void configurarBuscador() {
 
-        FilteredList<PedidoTemporal> pedidosFiltrados
-                = new FilteredList<>(pedidos, pedido -> true);
+        FilteredList<Pedido> pedidosFiltrados =
+                new FilteredList<>(pedidos, pedido -> true);
 
         txtBuscar.textProperty().addListener(
-                (observable, anterior, nuevo) -> {
+                (obs, anterior, nuevo) -> {
 
-                    String busqueda = nuevo.trim().toLowerCase();
+                    String busqueda = normalizarBusqueda(nuevo);
 
                     pedidosFiltrados.setPredicate(pedido -> {
 
@@ -156,12 +194,22 @@ public class PrincipalController {
                             return true;
                         }
 
-                        return pedido.getIdentificador()
-                                .toLowerCase().contains(busqueda)
-                                || pedido.getCliente()
-                                        .toLowerCase().contains(busqueda)
-                                || pedido.getRut()
-                                        .toLowerCase().contains(busqueda);
+                        return normalizarBusqueda(
+                                pedido.getCodigoPedido()
+                        ).contains(busqueda)
+
+                        || normalizarBusqueda(
+                                pedido.getCliente()
+                                        .getNombreRazonSocial()
+                        ).contains(busqueda)
+
+                        || normalizarBusqueda(
+                                pedido.getCliente().getRut()
+                        ).contains(busqueda)
+
+                        || normalizarBusqueda(
+                                pedido.getCliente().getTelefono()
+                        ).contains(busqueda);
                     });
                 }
         );
@@ -171,210 +219,208 @@ public class PrincipalController {
 
     private void actualizarIndicadores() {
 
-        long montoTotal = 0;
-
-        for (PedidoTemporal pedido : pedidos) {
-            montoTotal += pedido.getPrecio();
-        }
+        double montoTotal = pedidos.stream()
+                .mapToDouble(Pedido::getPrecioTotal)
+                .sum();
 
         lblTotalPedidos.setText(
-                String.valueOf(pedidos.size()));
+                String.valueOf(pedidos.size())
+        );
 
         lblMontoTotal.setText(
-                formatoMoneda.format(montoTotal));
-    }
-
-    private void abrirFormulario() {
-
-        try {
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/views/formulario.fxml")
-            );
-
-            Parent root = loader.load();
-            FormularioController controlador = loader.getController();
-            controlador.cargarClientesExistentes(pedidos);
-
-            Stage ventana = new Stage();
-            ventana.setTitle("Trigo Dorado - Registrar pedido");
-            ventana.setScene(new Scene(root));
-            ventana.initModality(Modality.WINDOW_MODAL);
-            ventana.initOwner(btnNuevo.getScene().getWindow());
-            ventana.setMinWidth(650);
-            ventana.setMinHeight(600);
-            ventana.showAndWait();
-
-            PedidoTemporal nuevoPedido = controlador.getPedidoGuardado();
-
-            if (nuevoPedido != null) {
-                pedidos.add(nuevoPedido);
-                txtBuscar.clear();
-                actualizarIndicadores();
-                actualizarBotones();
-            }
-
-        } catch (IOException e) {
-
-            Alert alerta = new Alert(Alert.AlertType.ERROR);
-            alerta.setTitle("Error");
-            alerta.setHeaderText("No se pudo abrir el formulario");
-            alerta.setContentText(e.getMessage());
-            alerta.showAndWait();
-        }
+                formatoMoneda.format(montoTotal)
+        );
     }
 
     private void actualizarBotones() {
 
-        PedidoTemporal seleccionado = tablaPedidos
+        Pedido seleccionado = tablaPedidos
                 .getSelectionModel().getSelectedItem();
 
-        boolean sinSeleccion = seleccionado == null;
+        boolean bloqueado = seleccionado == null
+                || !seleccionado.puedeModificarOEliminar();
 
-        boolean despachado = !sinSeleccion
-                && "Despachado".equals(seleccionado.getEstado());
+        btnEditar.setDisable(bloqueado);
+        btnEliminar.setDisable(bloqueado);
+        btnAvanzarEstado.setDisable(bloqueado);
+    }
 
-        btnEditar.setDisable(sinSeleccion || despachado);
-        btnEliminar.setDisable(sinSeleccion || despachado);
-        btnAvanzarEstado.setDisable(sinSeleccion || despachado);
+    private void abrirFormulario() {
+
+        mostrarFormulario(null);
+    }
+
+    private void editarPedido() {
+
+        Pedido seleccionado = tablaPedidos
+                .getSelectionModel().getSelectedItem();
+
+        if (seleccionado == null
+                || !seleccionado.puedeModificarOEliminar()) {
+            return;
+        }
+
+        mostrarFormulario(seleccionado);
+    }
+
+    private void mostrarFormulario(Pedido pedido) {
+
+        try {
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/views/formulario.fxml"
+                    )
+            );
+
+            Parent root = loader.load();
+
+            FormularioController controlador =
+                    loader.getController();
+
+            controlador.cargarClientesExistentes(
+                    repository.listarClientes()
+            );
+
+            if (pedido != null) {
+                controlador.cargarPedido(pedido);
+            }
+
+            Stage ventana = new Stage();
+
+            ventana.setTitle(
+                    pedido == null
+                    ? "Trigo Dorado - Registrar pedido"
+                    : "Trigo Dorado - Editar pedido"
+            );
+
+            ventana.setScene(new Scene(root));
+
+            ventana.initModality(Modality.WINDOW_MODAL);
+
+            ventana.initOwner(
+                    btnNuevo.getScene().getWindow()
+            );
+
+            ventana.setMinWidth(650);
+            ventana.setMinHeight(600);
+
+            ventana.showAndWait();
+
+            if (controlador.getPedidoGuardado() != null) {
+
+                txtBuscar.clear();
+
+                cargarPedidos();
+            }
+
+        } catch (IOException | SQLException e) {
+
+            mostrarError(
+                    "No se pudo abrir el formulario.",
+                    e
+            );
+        }
     }
 
     private void avanzarEstado() {
 
-        PedidoTemporal seleccionado = tablaPedidos
+        Pedido seleccionado = tablaPedidos
                 .getSelectionModel().getSelectedItem();
 
-        if (seleccionado == null) {
+        if (seleccionado == null
+                || !seleccionado.puedeModificarOEliminar()) {
             return;
         }
 
-        switch (seleccionado.getEstado()) {
+        try {
 
-            case "Recibido":
-                seleccionado.setEstado("En preparación");
-                break;
+            if (!repository.avanzarEstadoPedido(seleccionado)) {
 
-            case "En preparación":
-                seleccionado.setEstado("Listo");
-                break;
+                throw new IllegalStateException(
+                        "No se pudo actualizar el estado."
+                );
+            }
 
-            case "Listo":
-                seleccionado.setEstado("Despachado");
-                break;
+            cargarPedidos();
 
-            default:
-                return;
+        } catch (SQLException | RuntimeException e) {
+
+            mostrarError(
+                    "No se pudo avanzar el estado del pedido.",
+                    e
+            );
         }
-
-        tablaPedidos.refresh();
-        actualizarBotones();
     }
 
     private void eliminarPedido() {
 
-        PedidoTemporal seleccionado = tablaPedidos
+        Pedido seleccionado = tablaPedidos
                 .getSelectionModel().getSelectedItem();
 
-        if (seleccionado == null) {
+        if (seleccionado == null
+                || !seleccionado.puedeModificarOEliminar()) {
             return;
         }
 
-        if ("Despachado".equals(seleccionado.getEstado())) {
-            return;
-        }
-
-        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        Alert confirmacion =
+                new Alert(Alert.AlertType.CONFIRMATION);
 
         confirmacion.setTitle("Trigo Dorado");
         confirmacion.setHeaderText("Eliminar pedido");
+
         confirmacion.setContentText(
                 "¿Está seguro de eliminar el pedido "
-                + seleccionado.getIdentificador() + "?"
+                + seleccionado.getCodigoPedido() + "?"
         );
 
         confirmacion.showAndWait().ifPresent(respuesta -> {
 
-            if (respuesta == ButtonType.OK) {
+            if (respuesta != ButtonType.OK) {
+                return;
+            }
 
-                pedidos.remove(seleccionado);
+            try {
 
-                tablaPedidos.getSelectionModel().clearSelection();
+                if (!repository.eliminarPedido(seleccionado)) {
 
-                actualizarIndicadores();
-                actualizarBotones();
+                    throw new IllegalStateException(
+                            "No se pudo eliminar el pedido."
+                    );
+                }
 
-                Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+                cargarPedidos();
+
+                Alert alerta =
+                        new Alert(Alert.AlertType.INFORMATION);
 
                 alerta.setTitle("Trigo Dorado");
                 alerta.setHeaderText("Pedido eliminado");
+
                 alerta.setContentText(
                         "El pedido se eliminó correctamente."
                 );
 
                 alerta.showAndWait();
+
+            } catch (SQLException | RuntimeException e) {
+
+                mostrarError(
+                        "No se pudo eliminar el pedido.",
+                        e
+                );
             }
         });
     }
 
-    private void editarPedido() {
+    private void mostrarError(String mensaje, Exception e) {
 
-        PedidoTemporal seleccionado = tablaPedidos
-                .getSelectionModel().getSelectedItem();
+        Alert alerta = new Alert(Alert.AlertType.ERROR);
 
-        if (seleccionado == null) {
-            return;
-        }
+        alerta.setTitle("Trigo Dorado");
+        alerta.setHeaderText(mensaje);
+        alerta.setContentText(e.getMessage());
 
-        if ("Despachado".equals(seleccionado.getEstado())) {
-            return;
-        }
-
-        try {
-
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/views/formulario.fxml")
-            );
-
-            Parent root = loader.load();
-
-            FormularioController controlador = loader.getController();
-            controlador.cargarClientesExistentes(pedidos);
-            controlador.cargarPedido(seleccionado);
-
-            Stage ventana = new Stage();
-
-            ventana.setTitle("Trigo Dorado - Editar pedido");
-            ventana.setScene(new Scene(root));
-            ventana.initModality(Modality.WINDOW_MODAL);
-            ventana.initOwner(btnEditar.getScene().getWindow());
-            ventana.setMinWidth(650);
-            ventana.setMinHeight(600);
-
-            ventana.showAndWait();
-
-            PedidoTemporal pedidoEditado = controlador.getPedidoGuardado();
-
-            if (pedidoEditado != null) {
-
-                int indice = pedidos.indexOf(seleccionado);
-
-                if (indice >= 0) {
-                    pedidos.set(indice, pedidoEditado);
-                }
-
-                tablaPedidos.refresh();
-                actualizarIndicadores();
-                actualizarBotones();
-            }
-
-        } catch (IOException e) {
-
-            Alert alerta = new Alert(Alert.AlertType.ERROR);
-
-            alerta.setTitle("Error");
-            alerta.setHeaderText("No se pudo editar el pedido");
-            alerta.setContentText(e.getMessage());
-
-            alerta.showAndWait();
-        }
+        alerta.showAndWait();
     }
 }

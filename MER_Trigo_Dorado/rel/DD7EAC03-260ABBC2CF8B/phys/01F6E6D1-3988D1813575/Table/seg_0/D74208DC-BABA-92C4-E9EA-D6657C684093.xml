@@ -1,0 +1,64 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev20c class="oracle.dbtools.crest.model.design.storage.oracle.v20c.TableProxyOraclev20c" name="CLIENTES" directorySegmentName="seg_0" id="D74208DC-BABA-92C4-E9EA-D6657C684093">
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<schemaObject>FDAEDBAB-6D7A-B44D-9547-1B30B485F305</schemaObject>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<segment>DC468640-8E06-3CCF-DEF2-E88F9CFD7CD1</segment>
+<tableSpace>499B71DA-C3D3-F76E-7D36-762D69DFCC32</tableSpace>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<inMemory>NO</inMemory>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="ID_CLIENTE" id="3C79EB1B-41F4-16B7-6CD2-6838C3F8FF71">
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<autoIncrementDDL>IDENTITY_CLAUSE</autoIncrementDDL>
+</ColumnProxy>
+<ColumnProxy name="TELEFONO" id="686B62CC-CBED-C569-52FE-AFB8D00C134B">
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="NOMBRE_RAZON_SOCIAL" id="8093CBA0-AD5E-A6A4-9725-69435BF3B828">
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="RUT" id="DB6CCC3C-E35C-A291-55EB-FF2D6B292665">
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:42 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="CLIENTES_PK" id="6FF0ABB1-3305-CDA3-2171-376647829CF8">
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:50 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<schemaObject>FDAEDBAB-6D7A-B44D-9547-1B30B485F305</schemaObject>
+<segment>24EC430D-8774-CC9F-7290-A9BEEEEDC22C</segment>
+<tableSpace>499B71DA-C3D3-F76E-7D36-762D69DFCC32</tableSpace>
+<indexSegment>24EC430D-8774-CC9F-7290-A9BEEEEDC22C</indexSegment>
+<indexSort>SORTED</indexSort>
+<usingIndex>BY INDEX NAME</usingIndex>
+</PrimaryKey>
+</primaryKeys>
+<uniqueKeys>
+<UniqueKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.UniqueOraclev10g" name="CLIENTES_RUT_UN" id="77E5A1D1-15D1-FD4E-8E85-BEBE4FA59E4D">
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:50 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<schemaObject>FDAEDBAB-6D7A-B44D-9547-1B30B485F305</schemaObject>
+<segment>24EC430D-8774-CC9F-7290-A9BEEEEDC22C</segment>
+<tableSpace>499B71DA-C3D3-F76E-7D36-762D69DFCC32</tableSpace>
+<indexSegment>24EC430D-8774-CC9F-7290-A9BEEEEDC22C</indexSegment>
+<indexSort>SORTED</indexSort>
+<usingIndex>BY INDEX NAME</usingIndex>
+</UniqueKey>
+</uniqueKeys>
+</TableProxyOraclev20c>

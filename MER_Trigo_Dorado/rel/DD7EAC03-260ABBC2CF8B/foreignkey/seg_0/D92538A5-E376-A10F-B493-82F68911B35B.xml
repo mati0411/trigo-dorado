@@ -1,0 +1,19 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="D92538A5-E376-A10F-B493-82F68911B35B" containerWithKeyObject="8A7D0668-CB15-FA8E-7F69-C0F20154F8A7" localFKIndex="DAE8B1EB-401D-0E1F-00A0-9C6F2C40E693" name="FK_TORTA_PEDIDO">
+<sourceConnName>Trigo_Dorado</sourceConnName>
+<sourceObjSchema>TRIGO_DORADO</sourceObjSchema>
+<sourceObjName>FK_TORTA_PEDIDO</sourceObjName>
+<createdBy>matia</createdBy>
+<createdTime>2026-12-13 20:11:52 UTC</createdTime>
+<ownerDesignName>MER_Trigo_Dorado</ownerDesignName>
+<referredTableLongName>TRIGO_DORADO.PEDIDOS</referredTableLongName>
+<deleteRule>CASCADE</deleteRule>
+<referredTableID>71CDFFA7-50EE-F814-59D1-CB4FD6E2C022</referredTableID>
+<keyObject>94D6389A-EE8A-9A7F-52EE-A7B5887F079C</keyObject>
+<referredKeyID>94D6389A-EE8A-9A7F-52EE-A7B5887F079C</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>CODIGO_PEDIDO</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

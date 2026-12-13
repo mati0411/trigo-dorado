@@ -26,13 +26,34 @@ public class Coctel extends Pedido implements Personalizable {
     }
 
     @Override
-    public double calcularPrecio() {
-        double precioUnidad = "MIXTO".equals(tipoCoctel) ? 850.0 : 750.0;
-        double recargoDespacho = "DESPACHO".equals(getModalidad()) ? 4500.0 : 0.0;
-        double total = (unidades * precioUnidad) + calcularCostoPersonalizacion() + recargoDespacho;
-        setPrecioTotal(total);
-        return total;
+public double calcularPrecio() {
+    double precioUnidad;
+
+    switch (tipoCoctel) {
+        case "DULCE":
+            precioUnidad = 450.0;
+            break;
+        case "SALADO":
+            precioUnidad = 550.0;
+            break;
+        case "MIXTO":
+            precioUnidad = 500.0;
+            break;
+        default:
+            throw new IllegalArgumentException(
+                    "Tipo de coctel no valido.");
     }
+
+    double recargoDespacho =
+            "DESPACHO".equals(getModalidad()) ? 4000.0 : 0.0;
+
+    double total = (unidades * precioUnidad)
+            + calcularCostoPersonalizacion()
+            + recargoDespacho;
+
+    setPrecioTotal(total);
+    return total;
+}
 
     @Override
     public String getPersonalizacion() {

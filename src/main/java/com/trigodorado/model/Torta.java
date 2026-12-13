@@ -26,14 +26,20 @@ public class Torta extends Pedido implements Personalizable {
     }
 
     @Override
-    public double calcularPrecio() {
-        double basePorciones = porciones * 1200.0;
-        double recargoPisos = (pisos > 1) ? (pisos - 1) * 4000.0 : 0.0;
-        double recargoDespacho = "DESPACHO".equals(getModalidad()) ? 3500.0 : 0.0;
-        double total = basePorciones + recargoPisos + calcularCostoPersonalizacion() + recargoDespacho;
-        setPrecioTotal(total);
-        return total;
-    }
+public double calcularPrecio() {
+    double basePorciones = porciones * 1300.0;
+    double recargoPisos = (pisos - 1) * 6000.0;
+    double recargoDespacho =
+            "DESPACHO".equals(getModalidad()) ? 4000.0 : 0.0;
+
+    double total = basePorciones
+            + recargoPisos
+            + calcularCostoPersonalizacion()
+            + recargoDespacho;
+
+    setPrecioTotal(total);
+    return total;
+}
 
     @Override
     public String getPersonalizacion() {

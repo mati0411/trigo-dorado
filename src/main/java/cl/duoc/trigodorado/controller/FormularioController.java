@@ -1,24 +1,31 @@
 package cl.duoc.trigodorado.controller;
 
+import com.trigodorado.model.Cliente;
+import com.trigodorado.model.Pedido;
+import com.trigodorado.model.Torta;
+import com.trigodorado.model.PanPorMayor;
+import com.trigodorado.model.Coctel;
+import com.trigodorado.repository.PedidoRepository;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import javafx.util.StringConverter;
+
 import java.text.NumberFormat;
-import java.util.Locale;
 import java.time.LocalDate;
-import cl.duoc.trigodorado.temporal.PedidoTemporal;
-import java.util.Map;
-import java.util.LinkedHashMap;
+import java.util.Locale;
+import java.util.List;
+import java.sql.SQLException;
 
 public class FormularioController {
 
-    private PedidoTemporal pedidoGuardado;
-    private static int contadorPedidos = 4;
-    private PedidoTemporal pedidoEnEdicion;
+    private final PedidoRepository repository =
+            new PedidoRepository();
 
-    private final Map<String, PedidoTemporal> clientesExistentes
-            = new LinkedHashMap<>();
+    private Pedido pedidoGuardado;
+    private Pedido pedidoEnEdicion;
 
     @FXML
     private Label lblTitulo, lblPrecioTotal;
@@ -32,8 +39,10 @@ public class FormularioController {
 
     @FXML
     private ComboBox<String> cmbTipoPedido, cmbHorario,
-            cmbModalidad, cmbCliente, cmbVariedadPan,
-            cmbTipoCoctel;
+            cmbModalidad, cmbVariedadPan, cmbTipoCoctel;
+
+    @FXML
+    private ComboBox<Cliente> cmbCliente;
 
     @FXML
     private DatePicker dpFechaEntrega;
@@ -57,13 +66,9 @@ public class FormularioController {
                 "Torta", "Pan por mayor", "Cóctel"
         );
 
-        cmbHorario.getItems().setAll(
-                "Mañana", "Tarde"
-        );
+        cmbHorario.getItems().setAll("Mañana", "Tarde");
 
-        cmbModalidad.getItems().setAll(
-                "Retiro", "Despacho"
-        );
+        cmbModalidad.getItems().setAll("Retiro", "Despacho");
 
         cmbVariedadPan.getItems().setAll(
                 "Marraqueta", "Hallulla", "Integral"
@@ -73,28 +78,42 @@ public class FormularioController {
                 "Dulce", "Salado", "Mixto"
         );
 
+        cmbCliente.setConverter(new StringConverter<Cliente>() {
+
+            @Override
+            public String toString(Cliente cliente) {
+
+                if (cliente == null) {
+                    return "";
+                }
+
+                return cliente.getNombreRazonSocial()
+                        + " - " + cliente.getRut();
+            }
+
+            @Override
+            public Cliente fromString(String texto) {
+                return null;
+            }
+        });
+
         txtId.setEditable(false);
+        txtId.setText("Automatico al guardar");
 
         panelNuevoCliente.setDisable(true);
 
-        panelTorta.setDisable(true);
-        panelPan.setDisable(true);
-        panelCoctel.setDisable(true);
-
-        panelTorta.setExpanded(false);
-        panelPan.setExpanded(false);
-        panelCoctel.setExpanded(false);
+        cambiarTipoPedido();
 
         lblPrecioTotal.setText("$0");
 
         cmbTipoPedido.setOnAction(event -> {
             cambiarTipoPedido();
             actualizarPrecio();
-            generarIdentificador();
         });
 
         chkNuevoCliente.selectedProperty().addListener(
-                (observable, anterior, seleccionado) -> {
+                (obs, anterior, seleccionado) -> {
+
                     panelNuevoCliente.setDisable(!seleccionado);
                     cmbCliente.setDisable(seleccionado);
                 }
@@ -116,13 +135,20 @@ public class FormularioController {
                 (obs, anterior, nuevo) -> actualizarPrecio()
         );
 
+        txtDecoracion.textProperty().addListener(
+                (obs, anterior, nuevo) -> actualizarPrecio()
+        );
+
+        txtSabor.textProperty().addListener(
+                (obs, anterior, nuevo) -> actualizarPrecio()
+        );
+
         cmbVariedadPan.setOnAction(event -> actualizarPrecio());
         cmbTipoCoctel.setOnAction(event -> actualizarPrecio());
         cmbModalidad.setOnAction(event -> actualizarPrecio());
 
         btnCancelar.setOnAction(event -> cerrarFormulario());
-
-        btnGuardar.setOnAction(event -> validarPedido());
+        btnGuardar.setOnAction(event -> guardarPedido());
     }
 
     private void cambiarTipoPedido() {
@@ -151,95 +177,36 @@ public class FormularioController {
         }
     }
 
-    private int calcularPrecio() {
+    private double obtenerKilos() {
 
-        String tipo = cmbTipoPedido.getValue();
+        try {
 
-        if (tipo == null) {
+            return Double.parseDouble(
+                    txtKilos.getText().trim().replace(",", ".")
+            );
+
+        } catch (NumberFormatException e) {
             return 0;
         }
-
-        int precio = 0;
-
-        switch (tipo) {
-
-            case "Torta":
-
-                int porciones = obtenerNumero(txtPorciones);
-                int pisos = obtenerNumero(txtPisos);
-
-                if (porciones < 8 || porciones > 60
-                        || pisos < 1 || pisos > 4) {
-                    return 0;
-                }
-
-                precio = porciones * 1300
-                        + (pisos - 1) * 6000;
-
-                break;
-
-            case "Pan por mayor":
-
-                int kilos = obtenerNumero(txtKilos);
-                String variedad = cmbVariedadPan.getValue();
-
-                if (kilos < 5 || kilos > 200
-                        || variedad == null) {
-                    return 0;
-                }
-
-                if ("Integral".equals(variedad)) {
-                    precio = kilos * 2600;
-                } else {
-                    precio = kilos * 1900;
-                }
-
-                break;
-
-            case "Cóctel":
-
-                int unidades = obtenerNumero(txtUnidades);
-                String tipoCoctel = cmbTipoCoctel.getValue();
-
-                if (unidades < 24 || unidades > 500
-                        || tipoCoctel == null) {
-                    return 0;
-                }
-
-                switch (tipoCoctel) {
-
-                    case "Dulce":
-                        precio = unidades * 450;
-                        break;
-
-                    case "Salado":
-                        precio = unidades * 550;
-                        break;
-
-                    case "Mixto":
-                        precio = unidades * 500;
-                        break;
-                }
-
-                break;
-        }
-
-        if ("Despacho".equals(cmbModalidad.getValue())) {
-            precio += 4000;
-        }
-
-        return precio;
     }
 
-    private void actualizarPrecio() {
+    private String mayusculas(String texto) {
 
-        NumberFormat formato = NumberFormat.getIntegerInstance(
-                Locale.forLanguageTag("es-CL")
-        );
+        return texto == null
+                ? ""
+                : texto.toUpperCase(Locale.ROOT);
+    }
 
-        lblPrecioTotal.setText(
-                "$" + formato.format(calcularPrecio())
-        );
+    private String normalizarRut(String rut) {
+
+        String limpio = rut.replace(".", "")
+                .replace("-", "")
+                .trim()
+                .toUpperCase(Locale.ROOT);
+
+        return limpio.substring(0, limpio.length() - 1)
+                + "-"
+                + limpio.charAt(limpio.length() - 1);
     }
 
     private boolean validarRut(String rut) {
@@ -247,7 +214,7 @@ public class FormularioController {
         rut = rut.replace(".", "")
                 .replace("-", "")
                 .trim()
-                .toUpperCase();
+                .toUpperCase(Locale.ROOT);
 
         if (!rut.matches("[0-9]{7,8}[0-9K]")) {
             return false;
@@ -273,70 +240,46 @@ public class FormularioController {
 
         int resultado = 11 - (suma % 11);
 
-        char dvEsperado;
+        char esperado;
 
         if (resultado == 11) {
-            dvEsperado = '0';
+            esperado = '0';
         } else if (resultado == 10) {
-            dvEsperado = 'K';
+            esperado = 'K';
         } else {
-            dvEsperado = Character.forDigit(resultado, 10);
+            esperado = Character.forDigit(resultado, 10);
         }
 
-        return dv == dvEsperado;
+        return dv == esperado;
     }
 
-    private void validarPedido() {
+    private Pedido construirPedido(Cliente cliente) {
 
-        if (cmbTipoPedido.getValue() == null) {
-            mostrarError("Debe seleccionar un tipo de pedido.");
-            return;
+        String codigo = pedidoEnEdicion == null
+                ? null
+                : pedidoEnEdicion.getCodigoPedido();
+
+        String estado = pedidoEnEdicion == null
+                ? "RECIBIDO"
+                : pedidoEnEdicion.getEstado();
+
+        LocalDate fecha = dpFechaEntrega.getValue();
+
+        String horario = "Mañana".equals(cmbHorario.getValue())
+                ? "MANANA"
+                : "TARDE";
+
+        String modalidad = mayusculas(cmbModalidad.getValue());
+
+        String tipo = cmbTipoPedido.getValue();
+
+        if (tipo == null) {
+            throw new IllegalArgumentException(
+                    "Debe seleccionar un tipo de pedido."
+            );
         }
 
-        if (dpFechaEntrega.getValue() == null) {
-            mostrarError("Debe seleccionar una fecha de entrega.");
-            return;
-        }
-
-        if (dpFechaEntrega.getValue().isBefore(LocalDate.now())) {
-            mostrarError("La fecha de entrega no puede ser anterior a la fecha actual.");
-            return;
-        }
-
-        if (cmbHorario.getValue() == null) {
-            mostrarError("Debe seleccionar un horario de entrega.");
-            return;
-        }
-
-        if (cmbModalidad.getValue() == null) {
-            mostrarError("Debe seleccionar una modalidad de entrega.");
-            return;
-        }
-
-        if (chkNuevoCliente.isSelected()) {
-
-            if (!validarRut(txtRut.getText())) {
-                mostrarError("Debe ingresar un RUT válido.");
-                return;
-            }
-
-            if (txtNombre.getText().trim().isEmpty()) {
-                mostrarError("Debe ingresar el nombre del cliente.");
-                return;
-            }
-
-            if (!txtTelefono.getText().matches("[0-9]{9}")) {
-                mostrarError("El teléfono debe contener 9 dígitos.");
-                return;
-            }
-
-        } else if (cmbCliente.getValue() == null) {
-
-            mostrarError("Debe seleccionar o registrar un cliente.");
-            return;
-        }
-
-        switch (cmbTipoPedido.getValue()) {
+        switch (tipo) {
 
             case "Torta":
 
@@ -344,125 +287,335 @@ public class FormularioController {
                 int pisos = obtenerNumero(txtPisos);
 
                 if (porciones < 8 || porciones > 60) {
-                    mostrarError(
+                    throw new IllegalArgumentException(
                             "La torta debe tener entre 8 y 60 porciones."
                     );
-                    return;
                 }
 
                 if (pisos < 1 || pisos > 4) {
-                    mostrarError(
+                    throw new IllegalArgumentException(
                             "La torta debe tener entre 1 y 4 pisos."
                     );
-                    return;
                 }
 
-                break;
+                if (txtDecoracion.getText().length() > 250) {
+                    throw new IllegalArgumentException(
+                            "La decoracion admite hasta 250 caracteres."
+                    );
+                }
+
+                return new Torta(
+                        codigo, cliente, fecha, horario,
+                        modalidad, estado, porciones, pisos,
+                        txtDecoracion.getText().trim()
+                );
 
             case "Pan por mayor":
 
-                int kilos = obtenerNumero(txtKilos);
+                double kilos = obtenerKilos();
 
-                if (kilos < 5 || kilos > 200) {
-                    mostrarError(
-                            "La cantidad debe estar entre 5 y 200 kilos."
+                if (!Double.isFinite(kilos)
+                        || kilos < 5 || kilos > 200) {
+                    throw new IllegalArgumentException(
+                            "El pan debe tener entre 5 y 200 kilos."
                     );
-                    return;
+                }
+
+                if (!txtKilos.getText().trim()
+                        .matches("[0-9]+([.,][0-9]{1,2})?")) {
+                    throw new IllegalArgumentException(
+                            "Ingrese los kilos con hasta dos decimales."
+                    );
                 }
 
                 if (cmbVariedadPan.getValue() == null) {
-                    mostrarError("Debe seleccionar una variedad de pan.");
-                    return;
+                    throw new IllegalArgumentException(
+                            "Debe seleccionar una variedad de pan."
+                    );
                 }
 
-                break;
+                return new PanPorMayor(
+                        codigo, cliente, fecha, horario,
+                        modalidad, estado, kilos,
+                        mayusculas(cmbVariedadPan.getValue())
+                );
 
             case "Cóctel":
 
                 int unidades = obtenerNumero(txtUnidades);
 
                 if (unidades < 24 || unidades > 500) {
-                    mostrarError(
-                            "El cóctel debe tener entre 24 y 500 unidades."
+                    throw new IllegalArgumentException(
+                            "El coctel debe tener entre 24 y 500 unidades."
                     );
-                    return;
                 }
 
                 if (cmbTipoCoctel.getValue() == null) {
-                    mostrarError("Debe seleccionar un tipo de cóctel.");
-                    return;
+                    throw new IllegalArgumentException(
+                            "Debe seleccionar un tipo de coctel."
+                    );
                 }
 
-                break;
+                if (txtSabor.getText().length() > 250) {
+                    throw new IllegalArgumentException(
+                            "La personalizacion admite hasta 250 caracteres."
+                    );
+                }
+
+                return new Coctel(
+                        codigo, cliente, fecha, horario,
+                        modalidad, estado, unidades,
+                        mayusculas(cmbTipoCoctel.getValue()),
+                        txtSabor.getText().trim()
+                );
+
+            default:
+
+                throw new IllegalArgumentException(
+                        "Tipo de pedido no valido."
+                );
+        }
+    }
+
+    private void actualizarPrecio() {
+
+        double precio = 0;
+
+        try {
+
+            Pedido pedido = construirPedido(null);
+
+            precio = pedido.calcularPrecio();
+
+        } catch (IllegalArgumentException e) {
+            precio = 0;
         }
 
-        String nombreCliente;
-        String rutCliente;
-        String telefonoCliente;
-
-        if (chkNuevoCliente.isSelected()) {
-
-            nombreCliente = txtNombre.getText().trim();
-            rutCliente = txtRut.getText().trim();
-            telefonoCliente = txtTelefono.getText().trim();
-
-        } else {
-
-            PedidoTemporal clienteSeleccionado
-                    = clientesExistentes.get(cmbCliente.getValue());
-
-            if (clienteSeleccionado == null) {
-                mostrarError("Debe seleccionar un cliente existente.");
-                return;
-            }
-
-            nombreCliente = clienteSeleccionado.getCliente();
-            rutCliente = clienteSeleccionado.getRut();
-            telefonoCliente = clienteSeleccionado.getTelefono();
-        }
-
-        generarIdentificador();
-        actualizarPrecio();
-
-        pedidoGuardado = new PedidoTemporal(
-                txtId.getText(),
-                cmbTipoPedido.getValue(),
-                nombreCliente,
-                rutCliente,
-                pedidoEnEdicion == null ? "Recibido" : pedidoEnEdicion.getEstado(),
-                calcularPrecio()
+        NumberFormat formato = NumberFormat.getNumberInstance(
+                Locale.forLanguageTag("es-CL")
         );
 
-        pedidoGuardado.setFechaEntrega(dpFechaEntrega.getValue());
-        pedidoGuardado.setHorario(cmbHorario.getValue());
-        pedidoGuardado.setModalidad(cmbModalidad.getValue());
-        pedidoGuardado.setTelefono(telefonoCliente);
+        formato.setMaximumFractionDigits(2);
 
-        switch (cmbTipoPedido.getValue()) {
+        lblPrecioTotal.setText("$" + formato.format(precio));
+    }
 
-            case "Torta":
-                pedidoGuardado.setPorciones(obtenerNumero(txtPorciones));
-                pedidoGuardado.setPisos(obtenerNumero(txtPisos));
-                pedidoGuardado.setDecoracion(txtDecoracion.getText());
-                break;
+    private void guardarPedido() {
 
-            case "Pan por mayor":
-                pedidoGuardado.setKilos(obtenerNumero(txtKilos));
-                pedidoGuardado.setVariedadPan(cmbVariedadPan.getValue());
-                break;
+        try {
 
-            case "Cóctel":
-                pedidoGuardado.setUnidades(obtenerNumero(txtUnidades));
-                pedidoGuardado.setTipoCoctel(cmbTipoCoctel.getValue());
-                pedidoGuardado.setSabor(txtSabor.getText());
-                break;
+            if (cmbTipoPedido.getValue() == null) {
+                throw new IllegalArgumentException(
+                        "Debe seleccionar un tipo de pedido."
+                );
+            }
+
+            if (dpFechaEntrega.getValue() == null) {
+                throw new IllegalArgumentException(
+                        "Debe seleccionar una fecha de entrega."
+                );
+            }
+
+            if (dpFechaEntrega.getValue().isBefore(LocalDate.now())) {
+                throw new IllegalArgumentException(
+                        "La fecha no puede ser anterior a hoy."
+                );
+            }
+
+            if (cmbHorario.getValue() == null) {
+                throw new IllegalArgumentException(
+                        "Debe seleccionar un horario."
+                );
+            }
+
+            if (cmbModalidad.getValue() == null) {
+                throw new IllegalArgumentException(
+                        "Debe seleccionar una modalidad."
+                );
+            }
+
+            Cliente cliente;
+
+            if (chkNuevoCliente.isSelected()) {
+
+                if (!validarRut(txtRut.getText())) {
+                    throw new IllegalArgumentException(
+                            "Debe ingresar un RUT valido."
+                    );
+                }
+
+                String nombre = txtNombre.getText().trim();
+
+                if (nombre.isEmpty() || nombre.length() > 120) {
+                    throw new IllegalArgumentException(
+                            "Ingrese un nombre de hasta 120 caracteres."
+                    );
+                }
+
+                if (!txtTelefono.getText().matches("[0-9]{9}")) {
+                    throw new IllegalArgumentException(
+                            "El telefono debe contener 9 digitos."
+                    );
+                }
+
+                cliente = new Cliente(
+                        normalizarRut(txtRut.getText()),
+                        nombre,
+                        txtTelefono.getText()
+                );
+
+            } else {
+
+                cliente = cmbCliente.getValue();
+
+                if (cliente == null) {
+                    throw new IllegalArgumentException(
+                            "Debe seleccionar o registrar un cliente."
+                    );
+                }
+            }
+
+            Pedido pedido = construirPedido(cliente);
+
+            if (chkNuevoCliente.isSelected()) {
+
+                cliente = repository.obtenerOCrearCliente(cliente);
+
+                pedido.setCliente(cliente);
+            }
+
+            boolean resultado;
+
+            if (pedidoEnEdicion == null) {
+
+                resultado = repository.registrarPedido(pedido);
+
+            } else {
+
+                resultado = repository.editarPedido(pedido);
+            }
+
+            if (!resultado) {
+                throw new IllegalStateException(
+                        "No se pudo guardar el pedido."
+                );
+            }
+
+            pedidoGuardado = pedido;
+
+            cerrarFormulario();
+
+        } catch (SQLException e) {
+
+            mostrarError(
+                    "Error al guardar en Oracle: " + e.getMessage()
+            );
+
+        } catch (IllegalArgumentException | IllegalStateException e) {
+
+            mostrarError(e.getMessage());
+        }
+    }
+
+    public void cargarClientesExistentes(List<Cliente> clientes) {
+
+        cmbCliente.getItems().setAll(clientes);
+
+        if (clientes.isEmpty()) {
+            chkNuevoCliente.setSelected(true);
+        }
+    }
+
+    private String capitalizar(String texto) {
+
+        if (texto == null || texto.isEmpty()) {
+            return "";
         }
 
-        if (pedidoEnEdicion == null) {
-            contadorPedidos++;
+        return texto.substring(0, 1).toUpperCase(Locale.ROOT)
+                + texto.substring(1).toLowerCase(Locale.ROOT);
+    }
+
+    public void cargarPedido(Pedido pedido) {
+
+        pedidoEnEdicion = pedido;
+
+        lblTitulo.setText("EDITAR PEDIDO");
+        btnGuardar.setText("Guardar cambios");
+
+        txtId.setText(pedido.getCodigoPedido());
+
+        dpFechaEntrega.setValue(pedido.getFechaEntrega());
+
+        cmbHorario.setValue(
+                "MANANA".equals(pedido.getHorarioEntrega())
+                        ? "Mañana" : "Tarde"
+        );
+
+        cmbModalidad.setValue(
+                capitalizar(pedido.getModalidad())
+        );
+
+        chkNuevoCliente.setSelected(false);
+
+        for (Cliente cliente : cmbCliente.getItems()) {
+
+            if (cliente.getIdCliente()
+                    == pedido.getCliente().getIdCliente()) {
+
+                cmbCliente.setValue(cliente);
+                break;
+            }
         }
 
-        cerrarFormulario();
+        if (pedido instanceof Torta torta) {
+
+            cmbTipoPedido.setValue("Torta");
+
+            txtPorciones.setText(
+                    String.valueOf(torta.getPorciones())
+            );
+
+            txtPisos.setText(
+                    String.valueOf(torta.getPisos())
+            );
+
+            txtDecoracion.setText(torta.getPersonalizacion());
+
+        } else if (pedido instanceof PanPorMayor pan) {
+
+            cmbTipoPedido.setValue("Pan por mayor");
+
+            txtKilos.setText(String.valueOf(pan.getKilos()));
+
+            cmbVariedadPan.setValue(
+                    capitalizar(pan.getVariedad())
+            );
+
+        } else if (pedido instanceof Coctel coctel) {
+
+            cmbTipoPedido.setValue("Cóctel");
+
+            txtUnidades.setText(
+                    String.valueOf(coctel.getUnidades())
+            );
+
+            cmbTipoCoctel.setValue(
+                    capitalizar(coctel.getTipoCoctel())
+            );
+
+            txtSabor.setText(coctel.getPersonalizacion());
+        }
+
+        cmbTipoPedido.setDisable(true);
+
+        cambiarTipoPedido();
+        actualizarPrecio();
+    }
+
+    public Pedido getPedidoGuardado() {
+
+        return pedidoGuardado;
     }
 
     private void mostrarError(String mensaje) {
@@ -470,7 +623,7 @@ public class FormularioController {
         Alert alerta = new Alert(Alert.AlertType.ERROR);
 
         alerta.setTitle("Trigo Dorado");
-        alerta.setHeaderText("Datos incorrectos");
+        alerta.setHeaderText("No se pudo guardar el pedido");
         alerta.setContentText(mensaje);
 
         alerta.showAndWait();
@@ -482,111 +635,5 @@ public class FormularioController {
                 .getScene().getWindow();
 
         ventana.close();
-    }
-
-    public PedidoTemporal getPedidoGuardado() {
-        return pedidoGuardado;
-    }
-
-    private void generarIdentificador() {
-
-        if (pedidoEnEdicion != null) {
-            return;
-        }
-
-        String tipo = cmbTipoPedido.getValue();
-
-        if (tipo == null) {
-            return;
-        }
-
-        String prefijo;
-
-        switch (tipo) {
-            case "Torta":
-                prefijo = "TDT";
-                break;
-
-            case "Pan por mayor":
-                prefijo = "TDP";
-                break;
-
-            case "Cóctel":
-                prefijo = "TDC";
-                break;
-
-            default:
-                return;
-        }
-
-        txtId.setText(
-                prefijo + String.format("%05d", contadorPedidos)
-        );
-    }
-
-    public void cargarPedido(PedidoTemporal pedido) {
-
-        pedidoEnEdicion = pedido;
-
-        lblTitulo.setText("EDITAR PEDIDO");
-        btnGuardar.setText("Guardar cambios");
-
-        txtId.setText(pedido.getIdentificador());
-
-        cmbTipoPedido.setValue(pedido.getTipo());
-        cmbTipoPedido.setDisable(true);
-
-        dpFechaEntrega.setValue(pedido.getFechaEntrega());
-        cmbHorario.setValue(pedido.getHorario());
-        cmbModalidad.setValue(pedido.getModalidad());
-
-        chkNuevoCliente.setSelected(true);
-
-        txtRut.setText(pedido.getRut());
-        txtNombre.setText(pedido.getCliente());
-        txtTelefono.setText(pedido.getTelefono());
-
-        cambiarTipoPedido();
-
-        switch (pedido.getTipo()) {
-
-            case "Torta":
-                txtPorciones.setText(String.valueOf(pedido.getPorciones()));
-                txtPisos.setText(String.valueOf(pedido.getPisos()));
-                txtDecoracion.setText(pedido.getDecoracion());
-                break;
-
-            case "Pan por mayor":
-                txtKilos.setText(String.valueOf(pedido.getKilos()));
-                cmbVariedadPan.setValue(pedido.getVariedadPan());
-                break;
-
-            case "Cóctel":
-                txtUnidades.setText(String.valueOf(pedido.getUnidades()));
-                cmbTipoCoctel.setValue(pedido.getTipoCoctel());
-                txtSabor.setText(pedido.getSabor());
-                break;
-        }
-
-        actualizarPrecio();
-    }
-
-    public void cargarClientesExistentes(
-            Iterable<PedidoTemporal> pedidos) {
-
-        clientesExistentes.clear();
-        cmbCliente.getItems().clear();
-
-        for (PedidoTemporal pedido : pedidos) {
-
-            String opcion = pedido.getCliente()
-                    + " - " + pedido.getRut();
-
-            clientesExistentes.put(opcion, pedido);
-        }
-
-        cmbCliente.getItems().addAll(
-                clientesExistentes.keySet()
-        );
     }
 }

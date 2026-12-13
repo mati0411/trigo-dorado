@@ -19,13 +19,18 @@ public class PanPorMayor extends Pedido {
     }
 
     @Override
-    public double calcularPrecio() {
-        double precioKilo = "INTEGRAL".equals(variedad) ? 1600.0 : 1400.0;
-        double recargoDespacho = "DESPACHO".equals(getModalidad()) ? 4000.0 : 0.0;
-        double total = (kilos * precioKilo) + recargoDespacho;
-        setPrecioTotal(total);
-        return total;
-    }
+public double calcularPrecio() {
+    double precioKilo =
+            "INTEGRAL".equals(variedad) ? 2600.0 : 1900.0;
+
+    double recargoDespacho =
+            "DESPACHO".equals(getModalidad()) ? 4000.0 : 0.0;
+
+    double total = (kilos * precioKilo) + recargoDespacho;
+
+    setPrecioTotal(total);
+    return total;
+}
 
     public double getKilos() { return kilos; }
     public void setKilos(double kilos) { this.kilos = kilos; }
